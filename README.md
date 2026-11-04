@@ -1,4 +1,4 @@
-# data-preparation
+# data-preparation-pipeline
 
 一个**可运行、可复现**的 LLM 预训练数据准备流水线，按 Stanford CS246 的
 guest lecture *[Data Preparation for LLM Pretraining](https://web.stanford.edu/class/cs246/slides/20-guest.pdf)*
