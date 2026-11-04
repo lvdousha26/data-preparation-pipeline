@@ -1,0 +1,23 @@
+{
+ "raw_docs": 2212,
+ "benchmarks": {
+  "mmlu_mini": 24,
+  "gsm8k_mini": 12
+ },
+ "by_tag": {
+  "lang:fr": 40,
+  "near_dup": 136,
+  "logdump": 60,
+  "math": 48,
+  "url_version": 240,
+  "contaminated": 36,
+  "clean": 1200,
+  "spam": 160,
+  "exact_dup": 84,
+  "empty": 40,
+  "code": 48,
+  "lang:es": 40,
+  "lang:zh": 40,
+  "lang:de": 40
+ }
+}

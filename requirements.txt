@@ -1,0 +1,16 @@
+# 核心运行时（其余为可选依赖）
+numpy>=1.24
+PyYAML>=6.0
+
+# 可选：报告图表
+matplotlib>=3.7
+
+# 可选：教师模型 / 学生模型评估
+scikit-learn>=1.3
+pandas>=2.0
+
+# 可选：真实 HTML 抽取后端
+# trafilatura>=1.6
+
+# 开发
+pytest>=8.0

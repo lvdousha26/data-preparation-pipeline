@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataprep"
+version = "0.1.0"
+description = "A reproducible data-preparation pipeline for LLM pretraining (Stanford CS246 guest lecture, reimplemented)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "lvdousha26" }]
+keywords = ["llm", "pretraining", "data-preparation", "minhash", "lsh", "bpe", "dedup"]
+dependencies = [
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+eval = ["scikit-learn>=1.3", "pandas>=2.0"]
+plot = ["matplotlib>=3.7"]
+extract = ["trafilatura>=1.6"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+dataprep = "dataprep.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

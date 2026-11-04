@@ -1,0 +1,24 @@
+{"id": "mmlu-0", "subject": "mixed", "question": "What is the derivative of x^2 with respect to x?", "choices": ["2x", "x", "x^2", "2"], "answer": "2x"}
+{"id": "mmlu-1", "subject": "mixed", "question": "Which organ produces insulin?", "choices": ["Liver", "Pancreas", "Kidney", "Spleen"], "answer": "Pancreas"}
+{"id": "mmlu-2", "subject": "mixed", "question": "The Treaty of Westphalia was signed in which year?", "choices": ["1618", "1648", "1713", "1789"], "answer": "1648"}
+{"id": "mmlu-3", "subject": "mixed", "question": "What is the time complexity of binary search on a sorted array of n elements?", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer": "O(log n)"}
+{"id": "mmlu-4", "subject": "mixed", "question": "Which particle carries the electromagnetic force?", "choices": ["Gluon", "Photon", "Neutrino", "Muon"], "answer": "Photon"}
+{"id": "mmlu-5", "subject": "mixed", "question": "In economics, opportunity cost refers to", "choices": ["the money paid for a good", "the value of the next best alternative forgone", "the total cost of production", "the marginal tax rate"], "answer": "the value of the next best alternative forgone"}
+{"id": "mmlu-6", "subject": "mixed", "question": "What is the derivative of x^2 with respect to x?", "choices": ["2x", "x", "x^2", "2"], "answer": "2x"}
+{"id": "mmlu-7", "subject": "mixed", "question": "Which organ produces insulin?", "choices": ["Liver", "Pancreas", "Kidney", "Spleen"], "answer": "Pancreas"}
+{"id": "mmlu-8", "subject": "mixed", "question": "The Treaty of Westphalia was signed in which year?", "choices": ["1618", "1648", "1713", "1789"], "answer": "1648"}
+{"id": "mmlu-9", "subject": "mixed", "question": "What is the time complexity of binary search on a sorted array of n elements?", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer": "O(log n)"}
+{"id": "mmlu-10", "subject": "mixed", "question": "Which particle carries the electromagnetic force?", "choices": ["Gluon", "Photon", "Neutrino", "Muon"], "answer": "Photon"}
+{"id": "mmlu-11", "subject": "mixed", "question": "In economics, opportunity cost refers to", "choices": ["the money paid for a good", "the value of the next best alternative forgone", "the total cost of production", "the marginal tax rate"], "answer": "the value of the next best alternative forgone"}
+{"id": "mmlu-12", "subject": "mixed", "question": "What is the derivative of x^2 with respect to x?", "choices": ["2x", "x", "x^2", "2"], "answer": "2x"}
+{"id": "mmlu-13", "subject": "mixed", "question": "Which organ produces insulin?", "choices": ["Liver", "Pancreas", "Kidney", "Spleen"], "answer": "Pancreas"}
+{"id": "mmlu-14", "subject": "mixed", "question": "The Treaty of Westphalia was signed in which year?", "choices": ["1618", "1648", "1713", "1789"], "answer": "1648"}
+{"id": "mmlu-15", "subject": "mixed", "question": "What is the time complexity of binary search on a sorted array of n elements?", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer": "O(log n)"}
+{"id": "mmlu-16", "subject": "mixed", "question": "Which particle carries the electromagnetic force?", "choices": ["Gluon", "Photon", "Neutrino", "Muon"], "answer": "Photon"}
+{"id": "mmlu-17", "subject": "mixed", "question": "In economics, opportunity cost refers to", "choices": ["the money paid for a good", "the value of the next best alternative forgone", "the total cost of production", "the marginal tax rate"], "answer": "the value of the next best alternative forgone"}
+{"id": "mmlu-18", "subject": "mixed", "question": "What is the derivative of x^2 with respect to x?", "choices": ["2x", "x", "x^2", "2"], "answer": "2x"}
+{"id": "mmlu-19", "subject": "mixed", "question": "Which organ produces insulin?", "choices": ["Liver", "Pancreas", "Kidney", "Spleen"], "answer": "Pancreas"}
+{"id": "mmlu-20", "subject": "mixed", "question": "The Treaty of Westphalia was signed in which year?", "choices": ["1618", "1648", "1713", "1789"], "answer": "1648"}
+{"id": "mmlu-21", "subject": "mixed", "question": "What is the time complexity of binary search on a sorted array of n elements?", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer": "O(log n)"}
+{"id": "mmlu-22", "subject": "mixed", "question": "Which particle carries the electromagnetic force?", "choices": ["Gluon", "Photon", "Neutrino", "Muon"], "answer": "Photon"}
+{"id": "mmlu-23", "subject": "mixed", "question": "In economics, opportunity cost refers to", "choices": ["the money paid for a good", "the value of the next best alternative forgone", "the total cost of production", "the marginal tax rate"], "answer": "the value of the next best alternative forgone"}

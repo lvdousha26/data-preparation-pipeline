@@ -1,0 +1,100 @@
+# "论文同款"配置：参数直接对齐 PPT 里几个 lab 的真实选择。
+#
+# 注意：这不是能在笔记本上跑完的规模，它是给你换到集群时用的**参数模板**。
+# 真正跑之前把 paths 指向 WARC/parquet 分片，并把 extract.backend 换成 trafilatura。
+#
+#   参考: FineWeb (第 7–9 页)、Llama 3 (第 12/16/18 页)、DeepSeek V3 (第 21/28 页)
+
+project: fineweb-like
+
+paths:
+  raw: data/fineweb/raw
+  work: work/fineweb-like
+
+extract:
+  backend: trafilatura     # WARC + trafilatura，而不是 WET
+  keep_alt_text: true      # Llama 3: 保留 alt 文本，公式常藏在这里
+
+dedup_url:
+  enabled: true
+  keep: latest
+
+dedup_doc:
+  enabled: true
+  shingle_size: 5          # FineWeb: 5-word shingles
+  num_hashes: 112          # FineWeb: 112 个哈希函数
+  bands: 14                # 14 bands × 8 rows
+  rows: 8
+  verify_jaccard: false    # 候选对直接进 Union-Find（第 11 页）
+  keep: random
+
+dedup_line:
+  enabled: true
+  bucket_size: 30000000    # Llama 3: 30M 文档一个桶
+  max_line_occurrences: 6  # 出现 > 6 次的行删掉
+  min_lines: 3
+  min_line_char: 20
+
+heuristics:
+  gopher: true             # 第 13 页那张表，FineWeb 当默认配置
+  c4: true
+  llama3: true             # 第 16 页三条增补：dup n-gram / dirty word / KL
+  thresholds:
+    min_words: 50
+    max_words: 100000
+
+decontamination:
+  enabled: true
+  ngram: 13                # GPT-3 / Llama 2 用 13-gram；Llama 3 用 8-gram
+  use_lcs: true            # Qwen 2.5: LCS >= 13 token 且覆盖 >= 60%
+  lcs_min_tokens: 13
+  lcs_coverage: 0.60
+
+model_filters:
+  langid:
+    enabled: true
+    keep: ["en"]
+  quality:
+    enabled: true
+    sample_size: 460000    # FineWeb-Edu: 46 万篇样本打 0–5 分
+    threshold: 3.0         # score >= 3 留下约 1.3T token
+    holdout: 0.25
+
+mix:
+  enabled: true
+  target_tokens: 15000000000000   # Llama 3: 15T
+  ratios:                          # Llama 3: web 50 / math 25 / code 17 / multi 8
+    web: 0.50
+    math: 0.25
+    code: 0.17
+    multi: 0.08
+  upsample: true                   # DeepSeek: 对欠采样领域上采样
+
+tokenizer:
+  vocab_size: 128256              # Llama 3 的词表大小
+  train_docs: 10000000
+  min_frequency: 2
+
+pack:
+  seq_len: 8192                   # Llama 3 起步 8K，后期扩到 128K
+  overlong: split
+  fim_rate: 0.10                  # DeepSeek: 10% 的 token 做 FIM
+  reset_attention: true
+
+schedule:
+  enabled: true
+  stages:
+    - name: short_ctx
+      tokens: 15000000000000
+      seq_len: 8192
+      ratios: { web: 0.50, math: 0.25, code: 0.17, multi: 0.08 }
+    - name: long_ctx
+      tokens: 800000000000
+      seq_len: 131072
+      ratios: { web: 0.55, math: 0.20, code: 0.18, multi: 0.07 }
+    - name: anneal
+      tokens: 200000000000
+      seq_len: 8192
+      ratios: { web: 0.25, math: 0.35, code: 0.35, multi: 0.05 }
+      lr_decay_to_zero: true
+      curated_only: true

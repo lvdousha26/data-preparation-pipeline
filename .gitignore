@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行产物：每次跑的中间数据与 shard 都可能很大，不入库
+work/
+# 参考论文 PDF 不入库（版权属于原作者），请从 README 里的链接获取
+docs/*.pdf
+data/sample/raw/
+!reports/.gitkeep
+
+# 模型/分词器大文件
+*.bin
+*.npy
+*.npz
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

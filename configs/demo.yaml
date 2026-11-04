@@ -1,0 +1,98 @@
+# Demo 配置：一整条流水线跑在一台笔记本上，几十秒出漏斗。
+#
+#   python -m dataprep gen-sample --out data/sample
+#   python -m dataprep run -c configs/demo.yaml --clean --report
+#
+# 规模参数（112 哈希 / 14×8 bands / 5-gram）和 PPT 第 7 页的 FineWeb 配置完全一致，
+# 只有 vocab_size、seq_len、token 预算按 demo 语料缩小了。
+
+project: demo
+
+paths:
+  raw: data/sample/raw
+  work: work/demo
+
+extract:
+  backend: html        # 换成 wet 可以复现"直接吃 WET"的对照组
+  keep_alt_text: true
+
+dedup_url:
+  enabled: true
+  keep: latest
+
+dedup_doc:
+  enabled: true
+  shingle_size: 5
+  num_hashes: 112
+  bands: 14
+  rows: 8
+  verify_jaccard: false   # FineWeb 信任 banding；打开可用精确 Jaccard 复核
+  keep: random
+
+dedup_line:
+  enabled: true
+  bucket_size: 500
+  max_line_occurrences: 6
+
+heuristics:
+  gopher: true
+  c4: true
+  llama3: true
+
+decontamination:
+  enabled: true
+  ngram: 13
+  use_lcs: true
+
+model_filters:
+  langid:
+    enabled: true
+    keep: ["en"]
+  quality:
+    enabled: true
+    sample_size: 400
+    threshold: 3.0
+    # 教师分的绝对刻度依赖语料，这里改成"保留前 70%"，绝对阈值只作参考
+    keep_fraction: 0.70
+
+mix:
+  enabled: true
+  target_tokens: 0        # 0 = 按当前可得量走
+  # 这个 demo 只跑英文流水线，multi 天然为 0 —— 故意保留 2% 的额度缺口，
+  # 用来展示"预算填不满时怎么办"。论文原版比例见 configs/fineweb-like.yaml
+  ratios:
+    web: 0.88
+    math: 0.05
+    code: 0.05
+    multi: 0.02
+  upsample: true
+  max_repeat: 2.0
+
+tokenizer:
+  vocab_size: 2048
+  train_docs: 2000
+  min_frequency: 2
+
+pack:
+  seq_len: 512
+  overlong: split
+  fim_rate: 0.10
+  reset_attention: true
+
+schedule:
+  enabled: true
+  stages:
+    - name: short_ctx
+      tokens: 0.85
+      seq_len: 512
+      ratios: { web: 0.74, math: 0.08, code: 0.12, multi: 0.06 }
+    - name: long_ctx
+      tokens: 0.10
+      seq_len: 2048
+      ratios: { web: 0.70, math: 0.08, code: 0.15, multi: 0.07 }
+    - name: anneal
+      tokens: 0.05
+      seq_len: 1024
+      ratios: { web: 0.30, math: 0.30, code: 0.35, multi: 0.05 }
+      lr_decay_to_zero: true
+      curated_only: true
