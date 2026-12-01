@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ..config import Config
-from ..io import Dataset, StageStats, Stopwatch, estimate_tokens
+from ..io import Dataset, Doc, StageStats, Stopwatch, estimate_tokens
 
 # 太短的行（"Home"、"OK"）统计出来噪声大，且删掉也省不了多少 token
 def _lines(text: str, min_chars: int) -> list[str]:
