@@ -80,6 +80,8 @@ def best_fit_pack(segments: list[tuple[str, int]], capacity: int
 
 def split_overlong(ids: list[int], seq_len: int, policy: str, eot: int
                    ) -> list[list[int]]:
+    if seq_len <= 0:
+        raise ValueError("seq_len must be positive")
     if len(ids) <= seq_len:
         return [ids]
     if policy == "drop":
@@ -88,8 +90,10 @@ def split_overlong(ids: list[int], seq_len: int, policy: str, eot: int
         return [ids[:seq_len]]
     # split
     chunks = [ids[i:i + seq_len] for i in range(0, len(ids), seq_len)]
-    # 丢掉过短的尾巴，避免制造一堆 < 32 token 的碎片
-    return [c for c in chunks if len(c) >= max(16, seq_len // 32)]
+    # 只丢弃过短的尾块，窗口小于 16 时也要保留完整块。
+    if len(chunks[-1]) < min(seq_len, max(16, seq_len // 32)):
+        chunks.pop()
+    return chunks
 
 
 def run(cfg: Config, ds_in: Dataset, ds_out: Dataset) -> StageStats:

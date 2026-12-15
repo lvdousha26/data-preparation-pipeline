@@ -33,9 +33,24 @@ def test_split_overlong_policies():
     ids = list(range(100))
     assert split_overlong(ids, 40, "truncate", 0) == [ids[:40]]
     parts = split_overlong(ids, 40, "split", 0)
-    assert [len(p) for p in parts] == [40, 40, 16] or len(parts) == 3
+    assert parts == [ids[:40], ids[40:80], ids[80:]]
     assert split_overlong(ids, 40, "drop", 0) == []
     assert split_overlong(ids[:10], 40, "split", 0) == [ids[:10]]
+
+
+@pytest.mark.parametrize("seq_len", [1, 8, 15, 16, 40])
+def test_split_keeps_full_windows_and_drops_only_short_tail(seq_len):
+    ids = list(range(2 * seq_len))
+    expected = [ids[:seq_len], ids[seq_len:]]
+    assert split_overlong(ids, seq_len, "split", 0) == expected
+    if seq_len > 1:
+        assert split_overlong(ids + [0], seq_len, "split", 0) == expected
+
+
+@pytest.mark.parametrize("seq_len", [0, -1])
+def test_split_rejects_invalid_window(seq_len):
+    with pytest.raises(ValueError, match="seq_len"):
+        split_overlong([1, 2], seq_len, "split", 0)
 
 
 def test_fim_structure():
